@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  
+  --color-bg: #0A0A0A;
+  --color-showcase: #141414;
+  --color-hover: #1E1E1E;
+  --color-ink: #F2F2F2;
+  --color-muted: #A0A0A0;
+  --color-metadata: #555555;
+  --color-accent: #C9A84C;
+  --color-secondary: #3B82F6;
+  --color-urgency: #E63946;
+  --color-cta-text: #0A0A0A;
+  --color-white-fill: #F5F5F5;
+  --color-white-text: #0A0A0A;
+}
+
+@layer base {
+  html {
+    @apply overflow-x-hidden;
+    scroll-behavior: smooth;
+    font-size: clamp(14px, 1vw + 10px, 18px);
+    height: 100%;
+    /* ✅ FIX: Enables buttery iOS momentum scroll */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased overflow-x-hidden;
+    /* ✅ FIX: 'contain' instead of 'none' — stops rubber-band without killing scroll */
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: contain;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+    /* ✅ FIX: Critical for touch devices */
+    touch-action: pan-y;
+  }
+
+  section {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 500px;
+  }
+
+  button, a {
+    touch-action: manipulation;
+    /* ✅ FIX: Removes 300ms tap delay on all touch devices */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:active, a:active {
+    transform: scale(0.98);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  /* ✅ FIX: Prevent any horizontal overflow globally */
+  * {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* ✅ FIX: Responsive media defaults */
+  img, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* ✅ FIX: Fluid container — no overflow on any screen size */
+  .container {
+    width: 100%;
+    padding-left: clamp(16px, 4vw, 48px);
+    padding-right: clamp(16px, 4vw, 48px);
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ✅ FIX: Global Page Skeleton */
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .skeleton-pulse {
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* ✅ FIX: Floating animation for static logo */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+}
+
+.btn-primary {
+  @apply bg-accent text-cta-text px-8 md:px-12 py-4 md:py-6 rounded-full font-semibold text-[12px] md:text-[14px] tracking-[2px] uppercase cursor-pointer transition-all duration-300 inline-flex items-center justify-center gap-2 hover:bg-hover hover:text-ink hover:-translate-y-1;
+}
+
+.btn-white {
+  @apply bg-white-fill text-white-text px-8 md:px-12 py-4 md:py-6 rounded-full font-semibold text-[12px] md:text-[14px] tracking-[2px] uppercase cursor-pointer transition-all duration-300 inline-flex items-center justify-center gap-2 hover:bg-muted hover:-translate-y-1;
+}
+
+.btn-outline {
+  @apply bg-transparent border border-accent/40 text-accent px-7 py-3 rounded-full font-medium transition-all duration-200 cursor-pointer hover:border-accent hover:bg-accent/5;
+}
+
+.rail-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
